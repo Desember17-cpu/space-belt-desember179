@@ -100,6 +100,14 @@ function drawRock(ctx, rock, cam) {
     ctx.arc(0, 0, rock.r + 8, 0, 6.29);
     ctx.stroke();
   }
+  // Artefak: cincin ungu supaya batu istimewa ini langsung dikenali.
+  if (rock.artifact) {
+    ctx.strokeStyle = '#b78cff';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, rock.r + 8, 0, 6.29);
+    ctx.stroke();
+  }
   ctx.restore();
   // Label SELALU tegak (di luar konteks putar) supaya terbaca.
   ctx.save();
