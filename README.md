@@ -1,44 +1,55 @@
 # SABUK BATU — Deep Belt Mining
 
-[![make.fun](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
-[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Desember17-cpu/space-belt-desember179/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
-[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Desember17-cpu/space-belt-desember179/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![MakeFun](https://img.shields.io/badge/make.fun-bounty-7c5cff)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![MakeFun](https://img.shields.io/badge/make.fun-play-00c853)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![MakeFun](https://img.shields.io/badge/make.fun-entry-ff8a00)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
 
-Kapal prospektor **PALU BESI** mengebor asteroid di sabuk **SABUK KERTAS**.
-Bor batu, muat ore, hindari tabrakan — dan cari motherlode kadar 94% di zona Badai Batu.
+Prospector **PALU BESI** di sabuk asteroid **SABUK KERTAS**: bor asteroid, muat kargo,
+hindari tabrakan. Bor yang terlalu panas merusak; kargo yang berat memperlambat kapal.
+Temukan **motherlode** kadar 94% dengan urat emas berpijar — dan artefak kuno di dalam batu.
 
 ## Cara main
 
-- **WASD / panah** — terbang (thrust + drift, tanpa gesekan berarti)
-- **SPASI** — bor asteroid terdekat (tahan; panas bor naik, overheat merusak lambung)
-- **E** — scan: ping menjawab dengan kadar asteroid terdekat
-- **M** — peta sabuk penuh · **L** — manifest assay penuh · **R** — terbang lagi bila hancur
+- **WASD** — thrust + drift (akselerasi 150 px/s², dibagi massa kargo).
+- **SPASI** — bor asteroid terdekat (< 70 px). Panas bor naik 25/dtk; di atas 85°
+  bor overheat: mati 3 detik + shield −5. Ore masuk kargo 12 t/dtk.
+- **E** — scan (ping 450 px, ungkap kadar + nama asteroid) atau bank ore di
+  **STASIUN BANK** (tepi kiri) bila kargo penuh.
+- **M** — peta sabuk penuh. **L** — manifest assay besar.
 
-## Sistem
+## Aturan
 
-- **ORE (ton)** — resource utama; kargo penuh (120 t) memperlambat kapal, bongkar di Depot Kertas.
-- **SHIELD (%)** — menyerap tabrakan dulu; bila habis, lambung yang kena. Pulih pelan.
-- **FUEL** — thrust membakar fuel; depot mengisi penuh saat bongkar.
-- **WAKTU** — jam misi berjalan; discovery mengubah langkah berikut.
-- **Discovery** — motherlode (kadar 90%+) dan artefak kuno di dalam batu.
-- **Peta** — 3 zona kerapatan: JARANG → PADAT → BADAI BATU; makin jauh, kadar makin kaya.
+- Kargo maks 120 t. Banked ore = skor; target bank **300 t**. Waktu 15:00.
+- Shield 100: tabrakan −15 + goyangan + serpihan; shield 0 → lambung −20/dtk.
+  Shield pulih +2/dtk setelah 5 detik tanpa tabrakan.
+- Zona: **JARANG** (kiri, kadar rendah) → **PADAT** (tengah) → **BADAI BATU**
+  (kanan, asteroid bergerak 20–45 px/dtk, tabrakan sering). Zona padat = ore kaya.
+- Discovery: motherlode (kadar 94%) + artefak kuno (+150 t bonus bila dibor tuntas).
 
 ## Teknologi
 
-HTML5 + canvas 2D vanilla, ES modules, tanpa library, tanpa network, tanpa build step.
-RNG ber-seed tetap (mulberry32, seed 3303) — dua run selalu identik.
-Suara WebAudio synthesized di dalam kode, tanpa file aset.
+Canvas 2D vanilla, ES modules, tanpa library, tanpa network, tanpa aset luar.
+Suara WebAudio synthesized. RNG deterministik `mulberry32(1793)`.
 
-## Jalankan lokal
+## Struktur file
 
-```sh
-node serve.ts   # http://localhost:8080
-```
+| File | Tugas |
+|---|---|
+| `game/main.js` | Bootstrap + loop langkah-tetap + staging adegan |
+| `game/prospector.js` | Gerak kapal + thrust + gambar kapal PALU BESI |
+| `game/asteroids.js` | Bentuk asteroid + kawah + rotasi + parallax + motherlode |
+| `game/drill.js` | Bor + panas + overheat + percikan serpihan |
+| `game/cargo.js` | Kargo + bank ore di STASIUN BANK |
+| `game/shield.js` | Perisai + tabrakan + bar SHIELD/FUEL/WAKTU |
+| `game/assayLog.js` | Manifest assay — log penemuan |
+| `game/beltMap.js` | Peta mini + peta sabuk penuh + legenda kadar |
+| `game/render.js` | Latar (matahari, planet, nebula) + HUD + banner |
+| `game/audio.js` | Suara WebAudio synthesized |
+| `game/index.html` | Halaman game 1280×720 |
 
-## Hand-in
+## Bounty
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+Kompetisi: **Make the best space exploration game** —
+https://make.fun/bounty/best-space-exploration-game-20261204-1200
 
-SPDX-License-Identifier: MIT
+<!-- SABUK BATU v2 — README ditulis segar untuk ronde 2. Kapal PALU BESI, sabuk SABUK KERTAS, motherlode 94%. -->
