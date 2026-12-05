@@ -1,8 +1,8 @@
 # SABUK BATU — Deep Belt Mining
 
-[![MakeFun](https://img.shields.io/badge/make.fun-bounty-7c5cff)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
-[![MakeFun](https://img.shields.io/badge/make.fun-play-00c853)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
-[![MakeFun](https://img.shields.io/badge/make.fun-entry-ff8a00)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Desember17-cpu/space-belt-desember179/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Desember17-cpu/space-belt-desember179/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 
 Prospector **PALU BESI** di sabuk asteroid **SABUK KERTAS**: bor asteroid, muat kargo,
 hindari tabrakan. Bor yang terlalu panas merusak; kargo yang berat memperlambat kapal.
